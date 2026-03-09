@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>checkout</title>
+    <style>
+        body {
+            margin: 0;
+            background: url(/images/deco.png);
+            background-position: center;
+            background-size: cover;
+        }
+        h1 {
+            font-size: 3.5rem;
+            text-align: center;
+            color: brown;
+            font-weight: bold;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        .totals {
+            font-size: 50px;
+            font-weight: 900;
+        }
+        .buttons {
+            display: flex;
+            gap: 500px;
+        }
+        .continue, .finish {
+            padding: 10px 20px;
+            font-size: 20px;
+            font-weight: 600;
+            background-color: brown;
+            color: white;
+            font-family: 'Times New Roman', Times, serif;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .finish:hover {
+            background-color: #8b4513;
+        }
+        .continue:hover {
+            background-color: #8b4513;
+        }
+    </style>
+
+</head>
+<body>
+    <h1>welcome to the Checkout Page</h1>
+    <div class="container">
+        <div class="totals">
+            <p class="total-quantity">quantity: 0</p>
+            <p class="total-price">price: $100</p>
+        </div>
+        
+        <div class="buttons">
+            <button class="continue">continue shopping</button>
+            <button class="finish">proceed to checkout</button>
+
+        </div>
+        
+    </div>
+    <script>
+        const continueBtn = document.querySelector(".continue")
+        const finishBtn = document.querySelector(".finish")
+        const quantityEl  = document.querySelector(".total-quantity")
+        const priceEl = document.querySelector(".total-price")
+        const totalQuantity = localStorage.getItem("totalQuantity")
+        const totalPrice = localStorage.getItem("totalPrice")
+
+        continueBtn.addEventListener("click", () => {
+            window.location.href = "index.html"
+        })
+
+        finishBtn.addEventListener("click", () => {
+            alert("your order has been placed successfully!")
+        })
+        
+        quantityEl.textContent = `quantity: ${localStorage.getItem("totalQuantity")}`
+        priceEl.textContent = `price: $${localStorage.getItem("totalPrice")}`
+        
+        if (totalQuantity !== null && totalPrice !== null) {
+        totalPrice.textContent = `price: $${totalPrice}`;
+        } else {
+        quantityEl.textContent = "quantity: 0";
+        priceEl.textContent = "price: $0";
+        }
+
+    </script>
+</body>
+</html>
